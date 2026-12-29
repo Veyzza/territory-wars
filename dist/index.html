@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#09315a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Territory Wars</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./ui.css">
+</head>
+<body>
+<div id="sky"></div>
+<section id="home"></section>
+<section id="arena" hidden>
+<canvas id="board" aria-label="Карта"></canvas>
+<div id="hud"></div>
+</section>
+<div id="modal" hidden></div>
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script src="./engine.js"></script>
+<script src="./art.js"></script>
+<script src="./app.js"></script>
+</body></html>

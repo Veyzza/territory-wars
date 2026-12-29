@@ -1,0 +1,7 @@
+{
+ "id":"./","name":"Territory Wars","short_name":"Territory Wars",
+ "description":"Стратегия захвата островов. 300 уровней.","lang":"ru",
+ "start_url":"./","scope":"./","display":"standalone","orientation":"any",
+ "background_color":"#075784","theme_color":"#09315a",
+ "icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png"}]
+}

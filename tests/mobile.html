@@ -1,0 +1,26 @@
+<!doctype html><meta charset="UTF-8"><title>Responsive tests</title>
+<style>body{display:flex;gap:12px;background:#111;color:#fff}iframe{border:0}output{white-space:pre-wrap;max-width:380px}</style>
+<iframe width="390" height="844" src="./index.html" id="portrait"></iframe>
+<section><iframe width="844" height="390" src="./index.html" id="landscape"></iframe>
+<pre id="result">Testing…</pre></section>
+<script>
+window.onload=async()=>{
+ const out=document.querySelector('#result');
+ try{
+ let w=document.querySelector('#landscape').contentWindow,doc=w.document;
+ function click(a){let b=doc.querySelector('button[data-a="'+a+'"]:not(:disabled)');if(!b)throw Error(a);b.click()}
+ function check(x,label){if(!x)throw Error(label);out.textContent+='\n'+label+' OK'}
+ for(let name of ['help','levels','up','shield','stats','trophy','settings','quick']){
+  click(name);check(doc.querySelector('[role=dialog]')?.innerText.length>10,name);click('close')
+ }
+ click('play');click('frac:50');click('speed');click('zoom:1');click('zoom:-1');click('pause');click('retry');
+ check(doc.querySelector('#clock').textContent==='00:00','Retry');
+ click('pause');click('home');click('quick');
+ for(let [key,value] of [['world',7],['bots',6]]){
+   let el=doc.querySelector('[data-k="'+key+'"]');el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ click('battle');check(doc.querySelectorAll('#meter>div').length===8,'7 AI opponents');
+ out.textContent+='\nReady';
+ }catch(e){out.textContent+='\nERROR '+e}
+};
+</script>
